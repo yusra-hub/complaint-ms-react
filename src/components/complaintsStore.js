@@ -29,8 +29,8 @@ export const initializeComplaints = (initialData = []) => {
 };
 
 export const addComplaint = (complaint) => {
+const complaints = getComplaints();
   const nextNumber = complaints.length + 1;
-  const complaints = getComplaints();
 
   const studentId = String(
     localStorage.getItem("studentId") || ""
