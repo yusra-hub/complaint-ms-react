@@ -1,5 +1,6 @@
 
-import React, { useState } from "react";
+import React from "react"
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { addComplaint } from "./complaintsStore";
 
@@ -38,9 +39,9 @@ function Complaint() {
 
       navigate("/dashboard");
     } catch (error) {
-      console.error("Complaint submission error:", error);
-      alert("Complaint submission failed. Please try again.");
-    }
+  console.error("Actual submission error:", error);
+  alert(error.message);
+}
   };
 
   const inputStyle =
