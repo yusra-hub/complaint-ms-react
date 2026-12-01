@@ -29,6 +29,7 @@ export const initializeComplaints = (initialData = []) => {
 };
 
 export const addComplaint = (complaint) => {
+  const nextNumber = complaints.length + 1;
   const complaints = getComplaints();
 
   const studentId = String(
@@ -39,18 +40,19 @@ export const addComplaint = (complaint) => {
     localStorage.getItem("studentEmail") || ""
   ).trim().toLowerCase();
 
-  const newComplaint = {
+const newComplaint = {
     ...complaint,
+    id: `CMP-${String(nextNumber).padStart(3, "0")}`,
     studentId: String(complaint.studentId || studentId).trim(),
     studentEmail: String(
       complaint.studentEmail || studentEmail
     ).trim().toLowerCase(),
-    id: Date.now(),
     date: new Date().toLocaleDateString("en-GB", {
       day: "2-digit",
       month: "short",
       year: "numeric"
     }),
+
     status: "Pending"
   };
 
