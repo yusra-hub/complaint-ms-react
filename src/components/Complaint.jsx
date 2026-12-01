@@ -1,5 +1,5 @@
-import React from "react"
-import { useState } from "react";
+
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { addComplaint } from "./complaintsStore";
 
@@ -18,64 +18,29 @@ function Complaint() {
       alert("Please fill all required fields.");
       return;
     }
-const handleSubmit = (e) => {
-  e.preventDefault();
 
-  // Validate form
-  if (!title.trim() || !category || !description.trim()) {
-    alert("Please fill all required fields.");
-    return;
-  }
+    try {
+      addComplaint({
+        studentId: localStorage.getItem("studentId"),
+        student: localStorage.getItem("studentName"),
+        title: title.trim(),
+        category,
+        priority,
+        description: description.trim()
+      });
 
-  try {
-    const complaintData = {
-      studentId: localStorage.getItem("studentId"),
-      student: localStorage.getItem("studentName"),
-      title: title.trim(),
-      category,
-      priority,
-      description: description.trim()
-    };
+      alert("Complaint submitted successfully!");
 
-    // Save complaint using existing store function
-    const newComplaint = addComplaint(complaintData);
+      setTitle("");
+      setCategory("");
+      setPriority("Medium");
+      setDescription("");
 
-    if (!newComplaint) {
-      alert("Complaint could not be submitted. Please try again.");
-      return;
+      navigate("/dashboard");
+    } catch (error) {
+      console.error("Complaint submission error:", error);
+      alert("Complaint submission failed. Please try again.");
     }
-
-    alert("Complaint submitted successfully!");
-
-  
-    setTitle("");
-    setCategory("");
-    setPriority("Medium");
-    setDescription("");
-    navigate("/dashboard");
-
-  } catch (error) {
-    console.error("Complaint submission error:", error);
-    alert("Something went wrong while submitting your complaint.");
-  }
-};
-    addComplaint({
-      studentId: localStorage.getItem("studentId"),
-      student: localStorage.getItem("studentName"),
-      title: title.trim(),
-      category,
-      priority,
-      description: description.trim()
-    });
-
-    alert("Complaint submitted successfully!");
-
-    setTitle("");
-    setCategory("");
-    setPriority("Medium");
-    setDescription("");
-
-    navigate("/dashboard");
   };
 
   const inputStyle =
@@ -84,20 +49,13 @@ const handleSubmit = (e) => {
   return (
     <div className="min-h-screen bg-[#f7f8f3] px-5 py-8 md:px-10 lg:px-16">
 
-
-      <div className="flex items-center justify-between mb-12">
+      <div className="mb-12 flex items-center justify-between">
         <Link
           to="/dashboard"
-          className="flex items-center gap-2 text-sm font-semibold text-[#14532d] hover:text-[#ca8a04] transition"
+          className="flex items-center gap-2 text-sm font-semibold text-[#14532d] transition hover:text-[#ca8a04]"
         >
-          <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5">
-            <path
-              d="M19 12H5M12 19l-7-7 7-7"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+            <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           Back to Dashboard
         </Link>
@@ -107,17 +65,10 @@ const handleSubmit = (e) => {
         </span>
       </div>
 
-     
       <div className="mb-9 flex items-start gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#14532d] text-white shadow-lg shadow-green-900/15">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#14532d] text-white shadow-lg">
           <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7">
-            <path
-              d="M12 8v4m0 4h.01M10.3 3.8L1.9 18.2a2 2 0 001.7 3h16.8a2 2 0 001.7-3L13.7 3.8a2 2 0 00-3.4 0z"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M12 8v4m0 4h.01M10.3 3.8L1.9 18.2a2 2 0 001.7 3h16.8a2 2 0 001.7-3L13.7 3.8a2 2 0 00-3.4 0z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
 
@@ -135,10 +86,8 @@ const handleSubmit = (e) => {
         </div>
       </div>
 
-      
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_310px]">
 
-      
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_8px_30px_rgba(24,55,34,0.05)] md:p-9">
 
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-5">
@@ -150,7 +99,6 @@ const handleSubmit = (e) => {
                 Please provide the information below.
               </p>
             </div>
-
             <span className="text-[11px] text-gray-400">
               * Required fields
             </span>
@@ -158,15 +106,10 @@ const handleSubmit = (e) => {
 
           <form onSubmit={handleSubmit}>
 
-        
             <div className="mb-6">
-              <label
-                htmlFor="complaint-title"
-                className="mb-2 block text-sm font-bold text-gray-700"
-              >
+              <label htmlFor="complaint-title" className="mb-2 block text-sm font-bold text-gray-700">
                 Complaint Title <span className="text-[#ca8a04]">*</span>
               </label>
-
               <input
                 id="complaint-title"
                 type="text"
@@ -178,17 +121,12 @@ const handleSubmit = (e) => {
               />
             </div>
 
-            
             <div className="mb-6 grid grid-cols-1 gap-5 md:grid-cols-2">
 
               <div>
-                <label
-                  htmlFor="complaint-category"
-                  className="mb-2 block text-sm font-bold text-gray-700"
-                >
+                <label htmlFor="complaint-category" className="mb-2 block text-sm font-bold text-gray-700">
                   Category <span className="text-[#ca8a04]">*</span>
                 </label>
-
                 <select
                   id="complaint-category"
                   value={category}
@@ -226,15 +164,13 @@ const handleSubmit = (e) => {
                           : "border-gray-200 bg-gray-50 text-gray-500 hover:bg-gray-100"
                       }`}
                     >
-                      <span
-                        className={`h-2 w-2 rounded-full ${
-                          level === "Low"
-                            ? "bg-green-500"
-                            : level === "Medium"
-                            ? "bg-[#ca8a04]"
-                            : "bg-red-500"
-                        }`}
-                      />
+                      <span className={`h-2 w-2 rounded-full ${
+                        level === "Low"
+                          ? "bg-green-500"
+                          : level === "Medium"
+                          ? "bg-[#ca8a04]"
+                          : "bg-red-500"
+                      }`} />
                       {level}
                     </button>
                   ))}
@@ -242,34 +178,25 @@ const handleSubmit = (e) => {
               </div>
             </div>
 
-            
             <div className="mb-7">
-              <label
-                htmlFor="complaint-description"
-                className="mb-2 block text-sm font-bold text-gray-700"
-              >
-                Describe Your Concern{" "}
-                <span className="text-[#ca8a04]">*</span>
+              <label htmlFor="complaint-description" className="mb-2 block text-sm font-bold text-gray-700">
+                Describe Your Concern <span className="text-[#ca8a04]">*</span>
               </label>
-
               <textarea
                 id="complaint-description"
                 rows="6"
-                placeholder="Explain your complaint in detail. Include relevant information that can help us understand your concern..."
+                placeholder="Explain your complaint in detail..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className={`${inputStyle} h-auto min-h-36 resize-y py-4 leading-6`}
                 required
               />
-
               <p className="mt-2 text-[11px] text-gray-400">
                 Please provide enough details to help us resolve your issue.
               </p>
             </div>
 
-            {/* Actions */}
             <div className="flex flex-col-reverse justify-end gap-3 border-t border-gray-100 pt-6 sm:flex-row">
-
               <Link
                 to="/dashboard"
                 className="rounded-xl bg-gray-100 px-6 py-3 text-center text-sm font-semibold text-gray-600 transition hover:bg-gray-200"
@@ -279,18 +206,11 @@ const handleSubmit = (e) => {
 
               <button
                 type="submit"
-                className="flex items-center justify-center gap-3 rounded-xl bg-[#14532d] px-7 py-3 text-sm font-bold text-white shadow-lg shadow-green-900/15 transition hover:-translate-y-0.5 hover:bg-[#0f4022]"
+                className="flex items-center justify-center gap-3 rounded-xl bg-[#14532d] px-7 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#0f4022]"
               >
                 Submit Complaint
-
                 <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-                  <path
-                    d="M5 12h14m-7-7l7 7-7 7"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                  <path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
             </div>
@@ -298,38 +218,20 @@ const handleSubmit = (e) => {
           </form>
         </div>
 
-        
-        <aside className="relative overflow-hidden rounded-2xl bg-[#14532d] p-7 text-white shadow-xl shadow-green-900/10">
-
-          <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10 shadow-[0_0_0_20px_rgba(255,255,255,0.02),0_0_0_40px_rgba(255,255,255,0.02)]" />
+        <aside className="relative overflow-hidden rounded-2xl bg-[#14532d] p-7 text-white shadow-xl">
 
           <div className="relative">
             <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#f5d16a]">
               <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
-                <path
-                  d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M9 12l2 2 4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
 
-            <h3 className="text-xl font-extrabold">
-              Your Voice Matters
-            </h3>
-
+            <h3 className="text-xl font-extrabold">Your Voice Matters</h3>
             <p className="mt-3 text-xs leading-7 text-green-100">
-              Every complaint is important. We are committed to
-              providing a safe and supportive learning environment.
+              Every complaint is important. We are committed to providing
+              a safe and supportive learning environment.
             </p>
 
             <div className="my-7 h-px bg-white/15" />
@@ -347,7 +249,6 @@ const handleSubmit = (e) => {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[10px] font-bold text-[#f5d16a]">
                   0{index + 1}
                 </span>
-
                 <p className="pt-1 text-xs leading-6 text-green-50">
                   {item}
                 </p>
@@ -356,21 +257,9 @@ const handleSubmit = (e) => {
 
             <div className="mt-7 flex items-start gap-2 rounded-xl bg-white/10 p-4 text-xs leading-5 text-green-50">
               <svg viewBox="0 0 24 24" fill="none" className="mt-0.5 h-5 w-5 shrink-0 text-[#f5d16a]">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="9"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                />
-                <path
-                  d="M12 11v5m0-8h.01"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
+                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M12 11v5m0-8h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
-
               Your complaint will be submitted for review.
             </div>
           </div>
@@ -378,7 +267,6 @@ const handleSubmit = (e) => {
 
       </div>
 
-      
       <footer className="py-9 text-center text-[11px] text-gray-400">
         © 2026 Educare Student Portal. All rights reserved.
       </footer>
