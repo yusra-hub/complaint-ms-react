@@ -18,7 +18,47 @@ function Complaint() {
       alert("Please fill all required fields.");
       return;
     }
+const handleSubmit = (e) => {
+  e.preventDefault();
 
+  // Validate form
+  if (!title.trim() || !category || !description.trim()) {
+    alert("Please fill all required fields.");
+    return;
+  }
+
+  try {
+    const complaintData = {
+      studentId: localStorage.getItem("studentId"),
+      student: localStorage.getItem("studentName"),
+      title: title.trim(),
+      category,
+      priority,
+      description: description.trim()
+    };
+
+    // Save complaint using existing store function
+    const newComplaint = addComplaint(complaintData);
+
+    if (!newComplaint) {
+      alert("Complaint could not be submitted. Please try again.");
+      return;
+    }
+
+    alert("Complaint submitted successfully!");
+
+  
+    setTitle("");
+    setCategory("");
+    setPriority("Medium");
+    setDescription("");
+    navigate("/dashboard");
+
+  } catch (error) {
+    console.error("Complaint submission error:", error);
+    alert("Something went wrong while submitting your complaint.");
+  }
+};
     addComplaint({
       studentId: localStorage.getItem("studentId"),
       student: localStorage.getItem("studentName"),
@@ -44,7 +84,7 @@ function Complaint() {
   return (
     <div className="min-h-screen bg-[#f7f8f3] px-5 py-8 md:px-10 lg:px-16">
 
-      {/* Topbar */}
+
       <div className="flex items-center justify-between mb-12">
         <Link
           to="/dashboard"
@@ -67,7 +107,7 @@ function Complaint() {
         </span>
       </div>
 
-      {/* Heading */}
+     
       <div className="mb-9 flex items-start gap-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#14532d] text-white shadow-lg shadow-green-900/15">
           <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7">
@@ -95,10 +135,10 @@ function Complaint() {
         </div>
       </div>
 
-      {/* Main Layout */}
+      
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_310px]">
 
-        {/* Form Card */}
+      
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_8px_30px_rgba(24,55,34,0.05)] md:p-9">
 
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-5">
@@ -118,7 +158,7 @@ function Complaint() {
 
           <form onSubmit={handleSubmit}>
 
-            {/* Title */}
+        
             <div className="mb-6">
               <label
                 htmlFor="complaint-title"
@@ -138,7 +178,7 @@ function Complaint() {
               />
             </div>
 
-            {/* Category + Priority */}
+            
             <div className="mb-6 grid grid-cols-1 gap-5 md:grid-cols-2">
 
               <div>
@@ -202,7 +242,7 @@ function Complaint() {
               </div>
             </div>
 
-            {/* Description */}
+            
             <div className="mb-7">
               <label
                 htmlFor="complaint-description"
@@ -258,7 +298,7 @@ function Complaint() {
           </form>
         </div>
 
-        {/* Information Panel */}
+        
         <aside className="relative overflow-hidden rounded-2xl bg-[#14532d] p-7 text-white shadow-xl shadow-green-900/10">
 
           <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10 shadow-[0_0_0_20px_rgba(255,255,255,0.02),0_0_0_40px_rgba(255,255,255,0.02)]" />
@@ -338,7 +378,7 @@ function Complaint() {
 
       </div>
 
-      {/* Footer */}
+      
       <footer className="py-9 text-center text-[11px] text-gray-400">
         © 2026 Educare Student Portal. All rights reserved.
       </footer>
