@@ -18,8 +18,8 @@ function Complaint() {
     }
 
     addComplaint({
-      studentId: "STUDENT-001",
-      student: "John Doe",
+      studentId: localStorage.getItem("studentId"),
+student: localStorage.getItem("studentName"),
       title,
       category,
       priority,
